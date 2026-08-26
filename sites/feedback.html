@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../styles/styles.css" />
+    <title>Feedback</title>
+  </head>
+  <body>
+    <img src="../images/winter.jpg" alt="winter pic" id="winter-pic" />
+    <header>
+      <nav>
+        <img
+          src="../images/hero.png"
+          alt="hero"
+          class="hero mrg-l-2"
+          id="hero-image-1"
+        />
+        <div>
+          <a href="../index.html" class="fnt-s-2">About</a>
+          <a href="./predict.html" class="fnt-s-2">Predict</a>
+          <a href="./guess.html" class="fnt-s-2">Guess</a>
+          <a href="./gallery.html" class="fnt-s-2">Gallery</a>
+          <a href="./feedback.html" class="fnt-s-2">Feedback</a>
+        </div>
+        <a href="https://janossandor2002.github.io/my-website/" class="link">
+          <img
+            src="../images/user.png"
+            alt="icon"
+            class="mrg-r-2 hero2"
+            id="hero-image-2"
+          />
+        </a>
+      </nav>
+    </header>
+    <main>
+      <div class="card">
+        <h2>Feedback Form</h2>
+        <form id="complex-form" style="display: flex; flex-direction: column">
+          <label for="name" style="font-size: 32px">Name:</label>
+          <input
+            type="text"
+            id="feedback-name"
+            class="input-text"
+            placeholder="Enter your name"
+            required
+          />
+          <span class="error" id="error-name"></span>
+
+          <label for="message" style="font-size: 32px">Your Message:</label>
+          <textarea
+            id="message"
+            class="input-text"
+            rows="4"
+            placeholder="Write your message..."
+          ></textarea>
+          <span class="error" id="error-message"></span>
+
+          <label for="topic" style="font-size: 32px">Topic:</label>
+          <input
+            list="topics"
+            id="topic"
+            name="topic"
+            placeholder="Choose a topic"
+          />
+          <datalist id="topics">
+            <option value="Website Feedback"></option>
+            <option value="Bug Report"></option>
+            <option value="Feature Request"></option>
+            <option value="Other"></option>
+          </datalist>
+          <span class="error" id="error-topic"></span>
+
+          <label id="subscribe-label">
+            <input type="checkbox" id="subscribe" />
+            Subscribe to newsletter
+          </label>
+
+          <p id="satisfaction-label">How satisfied are you?</p>
+          <label
+            ><input type="radio" name="satisfaction" value="1" /> 😞 Poor</label
+          >
+          <label
+            ><input type="radio" name="satisfaction" value="2" /> 😐 Okay</label
+          >
+          <label
+            ><input type="radio" name="satisfaction" value="3" /> 😊
+            Great</label
+          >
+          <span class="error" id="error-satisfaction"></span>
+
+          <label for="favcolor" id="color-label">Favorite Color:</label>
+          <input type="color" id="favcolor" name="favcolor" value="#ff2323" />
+
+          <label for="date" id="date-label">Preferred Contact Date:</label>
+          <input
+            type="date"
+            id="date"
+            name="date"
+            style="width: 250px; height: 50px; font-size: 24px"
+          />
+          <span class="error" id="error-date"></span>
+
+          <div class="buttons">
+            <button type="submit" class="button">Submit</button>
+            <button type="reset" class="button">Reset</button>
+          </div>
+        </form>
+
+        <h3 id="form-status" class="mrg-t-2"></h3>
+      </div>
+    </main>
+    <footer>
+      <h1 class="fnt-s-2 mrg-t-1 mrg-b-1">Contact</h1>
+      <div class="mrg-t-1 mrg-b-3">
+        <a
+          href="https://www.facebook.com/jancsii.sandor"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src="../images/facebook.png" alt="Facebook" class="icon" />
+        </a>
+        <a
+          href="https://www.linkedin.com/in/j%C3%A1nos-s%C3%A1ndor-77a0b7386/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src="../images/linkedin.png" alt="LinkedIn" class="icon" />
+        </a>
+        <a href="mailto:sandorj2002@gmail.com">
+          <img src="../images/gmail.png" alt="Email" class="icon" />
+        </a>
+        <a href="tel:+36301116731">
+          <img src="../images/phone.png" alt="Telefon" class="icon" />
+        </a>
+        <a
+          href="https://github.com/JanosSandor2002"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src="../images/github.png" alt="Github" class="icon" />
+        </a>
+      </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../scripts/global.js"></script>
+    <script src="../scripts/feedback.js"></script>
+  </body>
+</html>
