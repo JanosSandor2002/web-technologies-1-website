@@ -1,102 +1,108 @@
+🇬🇧 English | [🇭🇺 Magyar](README.hu.md)
+
 # My Website
 
-Statikus, vanilla HTML/CSS/JavaScript és jQuery alapú személyes weboldal, amely egy bemutatkozó (About) oldalból és három kisebb interaktív modulból áll: napi jóslat (Predict), szóhangulat rejtvényjáték (Guess) és egy kép galéria (Gallery), valamint egy visszajelzés űrlap (Feedback).
+A static personal website built with vanilla HTML/CSS/JavaScript and jQuery, consisting of an About page and three small interactive modules: a daily prediction (Predict), a word-guessing puzzle game (Guess), and an image gallery (Gallery), plus a feedback form (Feedback).
 
-## Technológiák
+## Tech Stack
 
-- HTML5, CSS3 (saját CSS változókkal, sötét/világos témával)
+- HTML5, CSS3 (custom CSS variables, dark/light theme support)
 - Vanilla JavaScript
-- jQuery 3.7.1 (CDN-ről betöltve)
-- JSON alapú statikus adattárolás (`data/data.json`)
+- jQuery 3.7.1 (loaded from CDN)
+- JSON-based static data storage (`data/data.json`)
 
-Build eszköz, csomagkezelő vagy szerver oldali kód nincs a projektben, tisztán kliensoldali statikus site.
+There is no build tool, package manager, or server-side code in this project — it's a purely client-side static site.
 
-## Projekt struktúra
+## Project Structure
 
 ```
 data/
-  data.json           Jóslatok, kitalálandó szavak és galéria képek listája
+  data.json           Predictions, words to guess, and gallery image list
 
-images/                Ikonok, hero képek, háttérképek
+images/                Icons, hero images, backgrounds
 
 scripts/
-  about.js             Comfort zone hover logika az About oldalon
-  feedback.js           Feedback űrlap validáció
-  gallery.js             Galéria kép váltás (előre/hátra)
-  global.js               Sötét/világos téma kezelése, localStorage mentéssel
-  guess.js                 Szó kitaláló játék logikája
-  predict.js                Napi jóslat megjelenítése
+  about.js             Comfort zone hover logic on the About page
+  feedback.js          Feedback form validation
+  gallery.js           Gallery image navigation (previous/next)
+  global.js            Dark/light theme handling, saved via localStorage
+  guess.js             Word-guessing game logic
+  predict.js           Daily prediction display
 
 sites/
-  feedback.html         Visszajelzés oldal
-  gallery.html            Galéria oldal
-  guess.html               Kitaláló játék oldal
-  predict.html             Jóslat oldal
+  feedback.html        Feedback page
+  gallery.html         Gallery page
+  guess.html           Word-guessing game page
+  predict.html         Prediction page
 
 styles/
-  styles.css              Globális stílusok, komponensek, media query-k
+  styles.css           Global styles, components, media queries
 
-index.html               Kezdőlap (About)
+index.html             Homepage (About)
 .gitignore
 ```
 
-## Indítás
+## Getting Started
 
-Mivel a projekt statikus fájlokból áll, elméletileg elég megnyitni az `index.html`-t böngészőben. A `$.getJSON` hívások (Predict, Guess, Gallery oldalakon) viszont `fetch`/AJAX kérést indítanak a `data/data.json` fájlra, amit a legtöbb böngésző `file://` protokoll esetén CORS védelem miatt blokkol. Emiatt a projektet helyi webszerverről ajánlott futtatni.
+Since the project consists of static files, in theory you could just open `index.html` directly in a browser. However, the `$.getJSON` calls (on the Predict, Guess, and Gallery pages) make a `fetch`/AJAX request to `data/data.json`, which most browsers block under the `file://` protocol due to CORS restrictions. Because of this, it's recommended to run the project from a local web server.
 
-Néhány egyszerű lehetőség:
+A few simple options:
 
-VS Code Live Server kiegészítővel:
+**VS Code with the Live Server extension:**
 
 ```
-Jobb klikk az index.html-en -> Open with Live Server
+Right-click index.html -> Open with Live Server
 ```
 
-Python beépített szerverével a projekt gyökeréből:
+**Python's built-in server**, from the project root:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Node.js `http-server` csomaggal:
+**Node.js `http-server` package:**
 
 ```bash
 npx http-server -p 8080
 ```
 
-Ezután a böngészőben a `http://localhost:8080` címen érhető el az oldal.
+The site will then be available at `http://localhost:8080`.
 
-## Navigáció
+## Navigation
 
-Az `index.html` a gyökérben van, a többi aloldal a `sites/` mappában. A navigáció a fő menüben (`nav`) minden oldalon azonos, relatív útvonalakkal hivatkozik egymásra, ezért fontos, hogy a mappastruktúra ne változzon.
+`index.html` sits in the project root, and all other pages live under `sites/`. The main navigation menu (`nav`) is identical across all pages and links between them using relative paths, so it's important that the folder structure isn't changed.
 
-## Oldalak és funkciók
+## Pages & Features
 
-**About (`index.html`)** - a projekt bemutatása, illetve egy "Comfort Zone" szekció, ahol az öt kis ikon fölé húzva a jobb oldali szöveg lecserélődik egy hozzá tartozó hosszabb, megnyugtató szövegre (`about.js`). Az egérrel lejjebb vinni visszaállítja az eredeti tartalmat.
+**About (`index.html`)** — introduces the project, and includes a "Comfort Zone" section where hovering over any of five small icons swaps the text on the right for a longer, calming message tied to that icon (`about.js`). Moving the mouse away restores the original content.
 
-**Predict (`sites/predict.html`)** - az "Ask" gombra kattintva a `data/data.json` `predictions` tömbjéből jelenít meg egy szöveget. A kiválasztás a mai nap dátumának utolsó számjegye alapján történik, tehát naponta más-más jóslat jelenik meg (`predict.js`).
+**Predict (`sites/predict.html`)** — clicking the "Ask" button displays a text pulled from the `predictions` array in `data/data.json`. The selection is based on the last digit of today's date, so a different prediction shows up each day (`predict.js`).
 
-**Guess (`sites/guess.html`)** - betű kitaláló játék 18 karakteres, 3x6-os táblával. A program a `data/data.json` `guesses` tömbjéből választ véletlenszerűen egy szót induláskor. A játékosnak egyesével kell karaktereket beírnia, 10 élettel indul, és minden helytelen tipp csökkenti az életek számát (`guess.js`).
+**Guess (`sites/guess.html`)** — a letter-guessing game with an 18-character, 3x6 board. On load, the program randomly picks a word from the `guesses` array in `data/data.json`. The player enters characters one at a time, starting with 10 lives, and each incorrect guess reduces the life count (`guess.js`).
 
-**Gallery (`sites/gallery.html`)** - a `data/data.json` `pics` tömbjében található külső képlinkeket listázza, "Left" és "Right" gombokkal lehet körkörösen lapozni közöttük (`gallery.js`).
+**Gallery (`sites/gallery.html`)** — lists external image links from the `pics` array in `data/data.json`, with "Left" and "Right" buttons to cycle through them (`gallery.js`).
 
-**Feedback (`sites/feedback.html`)** - visszajelző űrlap név, üzenet, téma (datalist javaslatokkal), elégedettség (rádiógombok), kedvenc szín, hírlevél feliratkozás és preferált kapcsolatfelvételi dátum mezőkkel. Beküldéskor kliensoldali validáció fut le (`feedback.js`): kötelező név, legalább 10 karakteres üzenet, érvényes téma a listából, kiválasztott elégedettségi szint és dátum. Hibás mezők piros kerettel, helyes mezők zöld kerettel jelennek meg, illetve az űrlap alján összegző üzenet látható.
+**Feedback (`sites/feedback.html`)** — a feedback form with fields for name, message, subject (with datalist suggestions), satisfaction level (radio buttons), favorite color, newsletter opt-in, and preferred contact date. On submit, client-side validation runs (`feedback.js`): name is required, the message must be at least 10 characters, the subject must be a valid one from the list, and a satisfaction level and date must be selected. Invalid fields are highlighted with a red border, valid fields with a green border, and a summary message appears at the bottom of the form.
 
-**Téma váltás (`global.js`)** - a fejlécben lévő `hero` képre kattintva vált sötét és világos téma között. A választás `localStorage`-ban tárolódik, így oldalváltás vagy újratöltés után is megmarad. A világos témában a fekete-fehér ikonok színfilterei automatikusan invertálódnak.
+**Theme toggle (`global.js`)** — clicking the `hero` image in the header switches between dark and light themes. The choice is saved in `localStorage`, so it persists across page navigation and reloads. In light theme, the black-and-white icons automatically have their color filters inverted.
 
-## Adatforrás (`data/data.json`)
+## Data Source (`data/data.json`)
 
-A fájl három objektumot tartalmaz egy tömbben:
+The file contains three arrays:
 
-- `predictions` - szöveges jóslatok tömbje (index: a nap dátumának utolsó számjegye alapján választva)
-- `guesses` - kitalálandó szavak listája a Guess játékhoz
-- `pics` - külső kép URL-ek listája a galériához
+- `predictions` — an array of prediction texts (index chosen based on the last digit of today's date)
+- `guesses` — the list of words to guess for the Guess game
+- `pics` — a list of external image URLs for the gallery
 
-Fontos, hogy a `guesses` tömbben szereplő szavak hossza illeszkedjen a `guess.html` táblájának celláihoz (jelenleg 18 cella van definiálva), különben a hosszabb szavak nem férnek ki, illetve a rövidebbeknél üres cellák maradnak.
+Note that the length of words in the `guesses` array must match the number of cells in the `guess.html` board (currently 18 cells are defined) — otherwise longer words won't fit, and shorter ones will leave empty cells.
 
-## Ismert korlátok, javasolt fejlesztési irányok
+## Known Limitations & Suggested Improvements
 
-- A galéria képei külső, harmadik féltől származó linkek, ezek elérhetősége és jogtisztasága nincs garantálva, saját tárhelyre érdemes lenne áthelyezni őket.
-- A Feedback űrlap nem küld adatot sehova, csak kliensoldali validációt és visszajelzést mutat, backend integráció nélkül az adatok nem mentődnek el.
-- A Guess játék jelenleg nem kezeli, ha a véletlenszerűen kiválasztott szó hosszabb, mint a tábla celláinak száma.
-- A `file://` protokollon keresztüli megnyitás nem működik megfelelően a JSON betöltés miatt, helyi szerver szükséges a teszteléshez.
+- The gallery images are external, third-party links — their availability and licensing aren't guaranteed, so it would be worth moving them to self-hosted storage.
+- The Feedback form doesn't send data anywhere; it only performs client-side validation and shows feedback — without backend integration, submitted data isn't saved.
+- The Guess game currently doesn't handle cases where the randomly selected word is longer than the number of board cells.
+- Opening the site via the `file://` protocol doesn't work correctly due to JSON loading restrictions; a local server is required for testing.
+
+## License
+
+Personal/educational project — not currently licensed for reuse.
